@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="theme-color" content="#060b14" />
+    <meta name="color-scheme" content="dark" />
+    <title>Read &amp; React — Volleyball Trainer for Meta Quest</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script type="module" crossorigin src="./assets/index-CMRt1NAK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CvAcz5Ea.css">
+  </head>
+  <body>
+    <div id="overlay">
+      <div class="panel">
+        <div class="kicker">WEBXR · META QUEST · FIRST PERSON</div>
+        <h1>READ <span class="amp">&amp;</span> REACT</h1>
+        <p class="tagline">Volleyball anticipation trainer</p>
+        <p class="lede">
+          Step onto a true-scale indoor court. Read the setter and the hitter's arm, take your
+          first step at contact, and be under the ball when it drops through your platform.
+          A 66 cm, 270 g volleyball on real flight physics — every landing spot is solved by
+          the simulation, never faked.
+        </p>
+
+        <div class="settings">
+          <label>
+            <span>Drill</span>
+            <select id="sel-drill">
+              <option value="spike">Spike Defense — read the hitter</option>
+              <option value="serve">Serve Receive — track the serve</option>
+              <option value="mix">Game Mix — spikes &amp; serves</option>
+            </select>
+          </label>
+          <label>
+            <span>Level</span>
+            <select id="sel-level">
+              <option value="rookie">Rookie — slower ball, landing ring always on</option>
+              <option value="club" selected>Club — game speed, trigger for a hint</option>
+              <option value="pro">Pro — faster ball, no hints</option>
+            </select>
+          </label>
+          <label>
+            <span>Net</span>
+            <select id="sel-net">
+              <option value="men" selected>Men's · 2.43 m</option>
+              <option value="women">Women's · 2.24 m</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <div id="vr-slot"></div>
+          <button id="preview-btn" class="btn secondary" disabled>Preview on this screen</button>
+        </div>
+        <div id="loading"><span class="dot"></span> Loading realistic athletes…</div>
+        <div id="error-msg" class="error" hidden></div>
+
+        <div class="grid">
+          <div class="fact">
+            <div class="fact-num">18 × 9 m</div>
+            <div class="fact-label">FIVB court · 3 m attack line · 2.43 m net</div>
+          </div>
+          <div class="fact">
+            <div class="fact-num">Ø 21 cm · 270 g</div>
+            <div class="fact-label">Size-5 ball · 66 cm circumference · real gravity + air drag</div>
+          </div>
+          <div class="fact">
+            <div class="fact-num">1 : 1</div>
+            <div class="fact-label">Headset movement is real movement · thumbstick shuffles at match speed</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <b>In the headset:</b> left stick = shuffle · right stick ← → = snap turn ·
+          trigger = reveal landing hint (Club) / next rep · <b>B</b> = back to base.<br />
+          <b>On this screen:</b> WASD move · drag mouse to look · click or Space = trigger / hint ·
+          R = back to base · Esc = menu.
+        </div>
+        <div class="foot">
+          Realistic athletes: “Avatars created with Ready Player Me — readyplayer.me”. Serve-receive and
+          spike defence drills · best with ~2 × 2 m of clear space.
+        </div>
+      </div>
+    </div>
+
+    <div id="hint-bar" hidden></div>
+    <div id="fatal" hidden></div>
+  </body>
+</html>
