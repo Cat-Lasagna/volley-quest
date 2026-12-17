@@ -12,19 +12,26 @@ Built with Three.js + WebXR, served locally, opened in **Meta Quest Browser**. N
 
 ## 1. Run it on your Quest
 
-WebXR needs a **secure context**. There are two easy ways to get one on a headset:
+### Live right now — nothing to install
 
-### Option A — Deploy the static build (simplest, no USB or developer mode)
+Open this URL in **Meta Quest Browser** and tap **Enter VR on Quest**:
+
+**https://cat-lasagna.github.io/volley-quest/**
+
+It is already deployed over HTTPS (GitHub Pages, source at
+<https://github.com/Cat-Lasagna/volley-quest>), so no USB cable, adb or Developer Mode is needed.
+Works in the desktop browser too — click *Preview on this screen*.
+
+### Re-deploying after code changes
 
 ```bash
 cd volley-quest
 npm install
-npm run build        # outputs dist/
+npm run deploy       # builds dist/ and pushes it to the gh-pages branch
 ```
 
-Upload the contents of `dist/` to any static HTTPS host — Netlify Drop, Cloudflare Pages, Vercel,
-GitHub Pages, or a folder on your own HTTPS server. Open that `https://…` URL in **Meta Quest Browser**
-and tap **Enter VR on Quest**.
+The build is relocatable (`base: './'`), so you can also upload `dist/` to any other static HTTPS host
+(Netlify Drop, Cloudflare Pages, Vercel, your own server) and it works there without changes.
 
 ### Option B — Live from your Mac/PC over USB (`adb reverse`, no deploy)
 
@@ -48,8 +55,9 @@ and tap **Enter VR on Quest**.
    LAN IP — only localhost counts as a secure context over plain HTTP). Tap **Enter VR on Quest**.
 
 > A plain `http://192.168.x.x:5173` link will load the menu but WebXR will be blocked by the browser
-> ("VR needs HTTPS"). A self-signed cert is usually rejected by Quest Browser too, so use Option A or B.
-> You can also run `npm run preview` and `adb reverse tcp:4173 tcp:4173` to test the production build.
+> ("VR needs HTTPS"). A self-signed cert is usually rejected by Quest Browser too, so use the GitHub
+> Pages URL above or the `adb reverse` route. You can also run `npm run preview` and
+> `adb reverse tcp:4173 tcp:4173` to test the production build locally.
 
 **Space:** you can play standing or take a small step; ~2 × 2 m of clear space is comfortable. Your real
 headset motion is 1:1 with the virtual floor. The left thumbstick shuffles you across the court at a
@@ -218,6 +226,7 @@ Commands:
 npm run dev       # dev server on 0.0.0.0:5173
 npm run build     # production build in dist/
 npm run preview   # serve dist/ on 0.0.0.0:4173
+npm run deploy    # build + publish dist/ to GitHub Pages (gh-pages branch)
 npm test          # physics + drill generator test suites
 ```
 
@@ -227,7 +236,7 @@ npm test          # physics + drill generator test suites
 
 - **"VR needs HTTPS" / "Open on Meta Quest for VR" on the button** — you opened the page over plain
   HTTP from a LAN IP, or on a desktop browser. Use `http://localhost:5173` with `adb reverse` in Quest
-  Browser, or deploy the build over HTTPS (Option A).
+  Browser, or open the HTTPS GitHub Pages URL above.
 - **`adb: command not found`** — `brew install --cask android-platform-tools`, then reconnect USB and
   accept the "Allow USB debugging" prompt inside the headset.
 - **`adb reverse` says no devices** — make sure Developer Mode is on and the headset is unlocked and
