@@ -1,0 +1,19 @@
+{
+  "name": "volley-quest",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Read & React — a first-person WebXR volleyball anticipation trainer for Meta Quest",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "test": "node test/physics.test.mjs && node test/shots.test.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}
